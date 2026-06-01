@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before I Ever Saw You</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background: linear-gradient(to bottom,#020111,#0b1d3a);
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color:white;
+}
+
+#stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.scene{
+    display:none;
+    max-width:800px;
+    animation:fade 2s ease;
+}
+
+.scene.active{
+    display:block;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.4rem;
+    line-height:1.8;
+}
+
+.poetry{
+    font-size:2rem;
+    line-height:2;
+    color:#ffd6f7;
+    text-shadow:0 0 15px #ff9df5;
+}
+
+.name{
+    font-size:2.5rem;
+    margin-top:20px;
+    color:#ffb6e6;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="container">
+
+<div class="scene active">
+<h1>Before I Ever Saw You...</h1>
+<p>You were already becoming special to me.</p>
+</div>
+
+<div class="scene">
+<p>
+I didn't know your smile.<br>
+I didn't know your eyes.<br>
+I didn't know how you looked when you laughed.
+</p>
+</div>
+
+<div class="scene">
+<p>
+But somehow...<br><br>
+
+I found myself waiting for your messages.<br>
+Looking forward to hearing about your day.<br>
+And smiling at the little things you shared.
+</p>
+</div>
+
+<div class="scene">
+<p>
+Your pure heart.<br>
+Your childish nature.<br>
+The way you made ordinary conversations feel special.
+</p>
+</div>
+
+<div class="scene">
+<p class="poetry">
+لوگ اکثر چہروں سے محبت کرتے ہیں،<br>
+مجھے تمہاری باتوں سے ہو گئی۔
+</p>
+</div>
+
+<div class="scene">
+<p>
+Most people fall for a face first.<br><br>
+
+I was lucky enough<br>
+to fall for the person behind the screen.
+</p>
+</div>
+
+<div class="scene">
+<p>
+This isn't pressure.<br>
+This isn't a request.<br><br>
+
+I simply wanted you to know something...
+</p>
+</div>
+
+<div class="scene">
+<p>
+Before I ever saw you,<br>
+you became one of my favorite people.
+</p>
+
+<div class="name">
+For Laiba ❤️
+</div>
+</div>
+
+</div>
+
+<script>
+
+// Stars
+const stars = document.getElementById("stars");
+
+for(let i=0;i<150;i++){
+    const star=document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDelay=Math.random()*3+"s";
+
+    stars.appendChild(star);
+}
+
+// Scene transitions
+const scenes=document.querySelectorAll(".scene");
+let current=0;
+
+setInterval(()=>{
+    scenes[current].classList.remove("active");
+
+    current++;
+
+    if(current>=scenes.length){
+        current=scenes.length-1;
+        return;
+    }
+
+    scenes[current].classList.add("active");
+
+},7000);
+
+</script>
+
+</body>
+</html>
